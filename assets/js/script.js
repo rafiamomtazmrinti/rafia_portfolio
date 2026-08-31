@@ -152,8 +152,35 @@
         }, { threshold: 0.5 });
         counters.forEach(counter => counterObserver.observe(counter));
 
-        // 8. Contact Form with Database Integration
-        document.getElementById('contactForm').addEventListener('submit', async function(e) {
+        // 8. Contact Form with Database Integration + Math CAPTCHA
+        const contactForm = document.getElementById('contactForm');
+        const captchaQuestion = document.getElementById('captchaQuestion');
+        const captchaAnswer = document.getElementById('captchaAnswer');
+        const captchaToken = document.getElementById('captchaToken');
+        const captchaRefresh = document.getElementById('captchaRefresh');
+
+        async function loadCaptcha() {
+            captchaQuestion.textContent = 'Loading...';
+            captchaAnswer.value = '';
+            captchaToken.value = '';
+            try {
+                const response = await fetch('process.php?captcha=1&_=' + Date.now(), { cache: 'no-store', credentials: 'same-origin' });
+                const result = await response.json();
+                if (result.status === 'success') {
+                    captchaQuestion.textContent = result.question;
+                    captchaToken.value = result.token;
+                } else {
+                    captchaQuestion.textContent = 'Please refresh';
+                }
+            } catch (error) {
+                captchaQuestion.textContent = 'Please refresh';
+            }
+        }
+
+        captchaRefresh.addEventListener('click', loadCaptcha);
+        loadCaptcha();
+
+        contactForm.addEventListener('submit', async function(e) {
             e.preventDefault();
             const formData = new FormData(this);
             const toast = document.getElementById('toast');
@@ -161,7 +188,8 @@
             try {
                 const response = await fetch('process.php', {
                     method: 'POST',
-                    body: formData
+                    body: formData,
+                    credentials: 'same-origin'
                 });
                 const result = await response.json();
 
@@ -171,6 +199,7 @@
 
                 if(result.status === 'success') {
                     this.reset();
+                    loadCaptcha();
                 }
             } catch (error) {
                 toast.textContent = 'Network error. Please try again later.';
@@ -178,3 +207,4 @@
                 setTimeout(() => toast.className = '', 4000);
             }
         });
+

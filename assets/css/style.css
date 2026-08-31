@@ -318,3 +318,11 @@
             .screen-text-line { font-size: 8px; }
             .enter-btn { font-size: 0.9rem; padding: 0.6rem 1.5rem; }
         }
+
+/* Math CAPTCHA - keeps the existing contact form design intact */
+.math-captcha { margin-top: 0.25rem; }
+.math-captcha label { display:block; margin-bottom:0.45rem; font-size:0.9rem; }
+.captcha-row { display:flex; gap:0.5rem; align-items:center; }
+.captcha-row input { flex:1; }
+.captcha-refresh { width:44px; min-width:44px; height:44px; padding:0; border:1px solid rgba(153,112,112,.35); background:transparent; color:inherit; border-radius:8px; cursor:pointer; font-size:1.35rem; }
+.captcha-refresh:hover { opacity:.8; }

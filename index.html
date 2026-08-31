@@ -110,7 +110,7 @@
                     <p>Happy Clients</p>
                 </div>
             </div>
-            <a href="assets/files/pdf/RafiaCV.pdf" download class="btn-primary" style="display:inline-block; margin-top:2rem;">Download Resume</a>
+            <a href="Rafia CV.pdf" download class="btn-primary" style="display:inline-block; margin-top:2rem;">Download Resume</a>
         </div>
     </section>
 
@@ -273,6 +273,14 @@
                 <input type="email" name="email" placeholder="Your Email" required>
                 <input type="text" name="service_type" placeholder="Service Type (e.g. Graphics, Video, Website)" required>
                 <textarea name="details" rows="5" placeholder="Project Details" required></textarea>
+                <div class="math-captcha" aria-live="polite">
+                    <label for="captchaAnswer">Security Check: <span id="captchaQuestion">Loading...</span></label>
+                    <div class="captcha-row">
+                        <input type="number" id="captchaAnswer" name="captcha_answer" placeholder="Enter answer" required autocomplete="off">
+                        <input type="hidden" id="captchaToken" name="captcha_token">
+                        <button type="button" id="captchaRefresh" class="captcha-refresh" aria-label="Get a new math question" title="Get a new question">↻</button>
+                    </div>
+                </div>
                 <button type="submit">Send Message</button>
             </form>
         </div>
