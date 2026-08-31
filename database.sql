@@ -1,0 +1,11 @@
+CREATE DATABASE IF NOT EXISTS rafia_portfolio;
+USE rafia_portfolio;
+
+CREATE TABLE IF NOT EXISTS orders (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) NOT NULL,
+    service_type VARCHAR(50) NOT NULL,
+    details TEXT,
+    order_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
